@@ -1,42 +1,29 @@
 ﻿#include <bits/stdc++.h>
 using namespace std;
 
-void solve()
-{
-    int n, k, min{};
+void solve() {
+    int n;
+    long long k;
     cin >> n >> k;
 
-    vector<int> a;
-    for(int i = 0; i < n; i++)
-    {
-        int val;
-        cin >> val;
-        a.push_back(val);
+    vector<long long> a(n);
+    for (int i = 0; i < n; i++) {
+        cin >> a[i];
     }
 
-    for(int i = 0; i < n; i++)
-    {
-        for(int j = i+1; j < n; j++)
-        {
-            if(abs(a[i] - a[j] > k))
-            {
-                if(a[i] > a[j])
-                {
-                    a[i] = a.back();
-                    a.pop_back();
-                }
-                else{
-                    a[j] = a.back();
-                    a.pop_back();
-                }
+    sort(a.begin(), a.end());
 
-                n -= 1;
-                min++;
-            }
+    int cur = 1, best = 1;
+    for (int i = 1; i < n; i++) {
+        if (a[i] - a[i - 1] <= k) {
+            cur++;
+        } else {
+            cur = 1;
         }
+        best = max(best, cur);
     }
 
-    cout << min;
+    cout << (n - best) << '\n';
 }
 
 int main() {
@@ -45,12 +32,8 @@ int main() {
 
     int t;
     cin >> t;
-
-    while(t != 0)
-    {
+    while (t--) {
         solve();
-        t--;
     }
-
     return 0;
 }
