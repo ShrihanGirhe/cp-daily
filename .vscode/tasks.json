@@ -1,4 +1,4 @@
-﻿{
+{
   "version": "2.0.0",
   "tasks": [
     {
@@ -10,9 +10,9 @@
         "-O2",
         "-Wall",
         "-Wextra",
-        "",
+        "${file}",
         "-o",
-        "\\sol.exe"
+        "${fileDirname}\\sol.exe"
       ],
       "group": { "kind": "build", "isDefault": true }
     }
